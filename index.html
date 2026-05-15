@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ivy Capital — Brand Direction Exploration · 3 Versions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   GLOBAL SHELL — Tab switcher
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+.shell {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.shell .brand {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+.shell .brand strong { color: #fff; font-weight: 500; }
+.shell .tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 100px;
+  padding: 4px;
+}
+.shell .tab {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.shell .tab .badge {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  opacity: 0.5;
+}
+.shell .tab:hover { color: #fff; }
+.shell .tab.active {
+  background: #fff;
+  color: #000;
+}
+.shell .tab.active .badge { opacity: 0.55; }
+.shell .info {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stage-wrap {
+  position: fixed;
+  top: 56px;
+  left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.stage.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 720px) {
+  .shell { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  .shell .brand, .shell .info { font-size: 10px; }
+  .shell .tab { padding: 6px 12px; font-size: 11px; }
+  .shell .tab .badge { display: none; }
+  .stage-wrap { top: 92px; }
+}
+
+/* ============================================================
+   VERSION A — Editorial Thesis
+   Aesthetic: serif, paper, slow, deliberate
+   Animation philosophy: ink settling onto paper, characters
+   revealing one by one, lines drawn slowly
+   ============================================================ */
+.v1 {
+  --v1-ink: #0a1733;
+  --v1-ink-soft: #2b3a5a;
+  --v1-paper: #f7f4ed;
+  --v1-paper-warm: #efeae0;
+  --v1-rule: #d8d2c4;
+  --v1-accent: #1f3fa3;
+  --v1-accent-soft: #5b78c9;
+  --v1-muted: #6b7388;
+
+  background: var(--v1-paper);
+  color: var(--v1-ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.v1 .serif { font-family: 'Fraunces', 'Noto Serif SC', Georgia, serif; }
+.v1 .mono { font-family: 'JetBrains Mono', monospace; }
+
+.v1 .v1-bg-tint {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(31,63,163,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(31,63,163,0.025) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+.v1 .v1-nav {
+  position: sticky; top: 0;
+  z-index: 100;
+  padding: 22px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(247,244,237,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--v1-rule);
+}
+.v1 .v1-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.v1 .v1-logo .leaf {
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--v1-ink);
+  border-radius: 50% 0 50% 0;
+  transform: rotate(-15deg);
+  display: inline-block;
+  position: relative;
+  top: 3px;
+}
+.v1 .v1-nav .links { display: flex; gap: 36px; font-size: 13.5px; letter-spacing: 0.01em; }
+.v1 .v1-nav .links a {
+  color: var(--v1-ink); text-decoration: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s;
+}
+.v1 .v1-nav .links a:hover { border-bottom-color: var(--v1-ink); }
+.v1 .v1-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; color: var(--v1-muted); }
+
+/* HERO */
+.v1 .v1-hero {
+  padding: 100px 48px 100px;
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.v1 .v1-hero-meta {
+  display: flex; gap: 16px;
+  margin-bottom: 64px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--v1-muted);
+}
+.v1 .v1-hero-meta .dot { color: var(--v1-accent); }
+
+/* V1 Hero H1 — character-by-character reveal */
+.v1 .v1-hero h1 {
+  font-family: 'Fraunces', 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: clamp(56px, 9vw, 132px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  max-width: 1100px;
+  margin-bottom: 80px;
+}
+.v1 .v1-hero h1 .word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+              filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1.in .v1-hero h1 .word { opacity: 1; filter: blur(0); transform: translateY(0); }
+.v1 .v1-hero h1 .word:nth-child(1)  { transition-delay: 0.20s; }
+.v1 .v1-hero h1 .word:nth-child(2)  { transition-delay: 0.30s; }
+.v1 .v1-hero h1 .word:nth-child(3)  { transition-delay: 0.45s; }
+.v1 .v1-hero h1 .word:nth-child(4)  { transition-delay: 0.55s; }
+.v1 .v1-hero h1 .word:nth-child(5)  { transition-delay: 0.65s; }
+.v1 .v1-hero h1 .word:nth-child(6)  { transition-delay: 0.75s; }
+.v1 .v1-hero h1 .word:nth-child(7)  { transition-delay: 0.90s; }
+.v1 .v1-hero h1 .word:nth-child(8)  { transition-delay: 1.00s; }
+.v1 .v1-hero h1 .word:nth-child(9)  { transition-delay: 1.10s; }
+.v1 .v1-hero h1 .word:nth-child(10) { transition-delay: 1.20s; }
+.v1 .v1-hero h1 .word:nth-child(11) { transition-delay: 1.30s; }
+.v1 .v1-hero h1 em { font-style: italic; font-weight: 400; color: var(--v1-accent); }
+.v1 .v1-hero h1 .small {
+  font-size: 0.45em; font-weight: 400; font-style: italic;
+  color: var(--v1-ink-soft);
+  display: inline-block; vertical-align: top;
+  margin-left: 0.3em; line-height: 1.2;
+}
+
+.v1 .v1-hero-foot {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  padding-top: 40px;
+  border-top: 1px solid var(--v1-rule);
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s 1.8s, transform 1.2s 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1.in .v1-hero-foot { opacity: 1; transform: translateY(0); }
+.v1 .v1-hero-foot .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--v1-muted);
+  margin-bottom: 16px;
+}
+.v1 .v1-hero-foot p {
+  font-family: 'Fraunces', 'Noto Serif SC', serif;
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--v1-ink-soft);
+}
+.v1 .v1-hero-foot p strong { color: var(--v1-ink); font-weight: 500; font-style: italic; }
+
+/* Meta fades in first */
+.v1 .v1-hero-meta {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1.in .v1-hero-meta { opacity: 1; transform: translateY(0); }
+
+/* CHAPTER MARKER */
+.v1 .v1-chapter {
+  padding: 120px 48px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.v1 .v1-chapter-num {
+  font-family: 'Fraunces', serif;
+  font-size: 14vw;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--v1-paper-warm);
+  position: absolute;
+  top: 40px;
+  right: 48px;
+  z-index: -1;
+  letter-spacing: -0.05em;
+  opacity: 0;
+  transform: scale(1.15);
+  transition: opacity 1.6s, transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1 .v1-chapter-num.reveal { opacity: 1; transform: scale(1); }
+.v1 .v1-chapter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--v1-accent);
+  margin-bottom: 24px;
+}
+.v1 .v1-chapter h2 {
+  font-family: 'Fraunces', 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 900px;
+  margin-bottom: 56px;
+}
+.v1 .v1-chapter h2 em { font-style: italic; color: var(--v1-accent); }
+.v1 .v1-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1 .v1-reveal.reveal { opacity: 1; transform: translateY(0); }
+
+/* THESIS BLOCKS */
+.v1 .v1-thesis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding: 0 48px 120px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.v1 .v1-thesis-left {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+.v1 .v1-thesis-left .pull {
+  font-family: 'Fraunces', 'Noto Serif SC', serif;
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--v1-ink);
+  padding-left: 24px;
+  position: relative;
+}
+.v1 .v1-thesis-left .pull::before {
+  content: '"';
+  font-size: 64px;
+  color: var(--v1-accent);
+  line-height: 0;
+  vertical-align: -0.2em;
+  margin-right: 4px;
+}
+.v1 .v1-thesis-left .pull::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--v1-accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1 .v1-thesis-left.reveal .pull::after { transform: scaleY(1); }
+
+.v1 .v1-thesis-right > div {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--v1-rule);
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.9s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v1 .v1-thesis-right > div.reveal { opacity: 1; transform: translateX(0); }
+.v1 .v1-thesis-right > div:first-child { padding-top: 0; }
+.v1 .v1-thesis-right h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 22px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.v1 .v1-thesis-right h3 .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--v1-accent);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+.v1 .v1-thesis-right p {
+  font-size: 16px;
+  color: var(--v1-ink-soft);
+  line-height: 1.65;
+}
+
+/* SECTORS GRID */
+.v1 .v1-sectors-section {
+  background: var(--v1-ink);
+  color: var(--v1-paper);
+  padding: 120px 48px;
+  position: relative;
+  z-index: 1;
+}
+.v1 .v1-sectors-section .inner { max-width: 1400px; margin: 0 auto; position: relative; }
+.v1 .v1-sectors-section .v1-chapter-label { color: var(--v1-accent-soft); }
+.v1 .v1-sectors-section h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 68px);
+  letter-spacing: -0.025em;
+  margin-bottom: 80px;
+  max-width: 900px;
+  color: var(--v1-paper);
+}
+.v1 .v1-sectors-section h2 em { font-style: italic; color: var(--v1-accent-soft); }
+.v1 .v1-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.v1 .v1-sector {
+  background: var(--v1-ink);
+  padding: 36px 28px 32px;
+  min-height: 220px;
+  display: flex; flex-direction: column;
+  justify-content: space-between;
+  transition: background 0.4s ease;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.v1 .v1-sector.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.4s ease; }
+.v1 .v1-sector:nth-child(1).reveal { transition-delay: 0s; }
+.v1 .v1-sector:nth-child(2).reveal { transition-delay: 0.1s; }
+.v1 .v1-sector:nth-child(3).reveal { transition-delay: 0.2s; }
+.v1 .v1-sector:nth-child(4).reveal { transition-delay: 0.3s; }
+.v1 .v1-sector:hover { background: #122044; }
+.v1 .v1-sector .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--v1-accent-soft);
+  letter-spacing: 0.15em;
+  margin-bottom: 32px;
+}
+.v1 .v1-sector .name {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+.v1 .v1-sector .name em { font-style: italic; }
+.v1 .v1-sector .desc {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: rgba(247,244,237,0.55);
+  line-height: 1.5;
+}
+
+/* PORTFOLIO */
+.v1 .v1-portfolio-section {
+  padding: 120px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.v1 .v1-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--v1-rule);
+  border: 1px solid var(--v1-rule);
+  margin-top: 56px;
+}
+.v1 .v1-pf-cell {
+  background: var(--v1-paper);
+  aspect-ratio: 1.4 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--v1-ink-soft);
+  letter-spacing: -0.01em;
+  transition: background 0.3s, color 0.3s;
+  cursor: pointer;
+  text-align: center;
+  padding: 12px;
+  opacity: 0;
+  transform: scale(0.96);
+}
+.v1 .v1-pf-cell.reveal { opacity: 1; transform: scale(1); transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s, color 0.3s; }
+.v1 .v1-pf-cell:nth-child(1).reveal  { transition-delay: 0s; }
+.v1 .v1-pf-cell:nth-child(2).reveal  { transition-delay: 0.05s; }
+.v1 .v1-pf-cell:nth-child(3).reveal  { transition-delay: 0.1s; }
+.v1 .v1-pf-cell:nth-child(4).reveal  { transition-delay: 0.15s; }
+.v1 .v1-pf-cell:nth-child(5).reveal  { transition-delay: 0.2s; }
+.v1 .v1-pf-cell:nth-child(6).reveal  { transition-delay: 0.25s; }
+.v1 .v1-pf-cell:nth-child(7).reveal  { transition-delay: 0.3s; }
+.v1 .v1-pf-cell:nth-child(8).reveal  { transition-delay: 0.35s; }
+.v1 .v1-pf-cell:nth-child(9).reveal  { transition-delay: 0.4s; }
+.v1 .v1-pf-cell:nth-child(10).reveal { transition-delay: 0.45s; }
+.v1 .v1-pf-cell:nth-child(11).reveal { transition-delay: 0.5s; }
+.v1 .v1-pf-cell:nth-child(12).reveal { transition-delay: 0.55s; }
+.v1 .v1-pf-cell:hover { background: var(--v1-paper-warm); color: var(--v1-accent); }
+
+/* FOOTER */
+.v1 .v1-footer {
+  padding: 60px 48px;
+  border-top: 1px solid var(--v1-rule);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--v1-muted);
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .v1 .v1-nav { padding: 16px 24px; }
+  .v1 .v1-nav .links { display: none; }
+  .v1 .v1-hero { padding: 60px 24px 60px; }
+  .v1 .v1-hero-foot, .v1 .v1-thesis { grid-template-columns: 1fr; gap: 40px; padding-left: 24px; padding-right: 24px; }
+  .v1 .v1-chapter, .v1 .v1-sectors-section, .v1 .v1-portfolio-section { padding-left: 24px; padding-right: 24px; }
+  .v1 .v1-sectors-grid { grid-template-columns: repeat(2, 1fr); }
+  .v1 .v1-portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+  .v1 .v1-thesis-left { position: static; }
+}
+
+/* ============================================================
+   VERSION B — Technical Precision
+   Aesthetic: dark, monospaced, system dashboard
+   Animation philosophy: instruments booting up, counters
+   ticking, bars filling left-to-right, rows printing in
+   ============================================================ */
+.v2 {
+  --v2-bg: #0b0e14;
+  --v2-bg-elev: #11151d;
+  --v2-bg-card: #161b26;
+  --v2-border: #1f2632;
+  --v2-border-bright: #2a3346;
+  --v2-text: #e6e9ef;
+  --v2-text-dim: #9099ad;
+  --v2-text-muted: #5a6276;
+  --v2-accent: #5b8def;
+  --v2-accent-bright: #7aa4ff;
+  --v2-accent-glow: rgba(91, 141, 239, 0.15);
+  --v2-green: #4cb89a;
+  background: var(--v2-bg);
+  color: var(--v2-text);
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.v2 .v2-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(91, 141, 239, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 141, 239, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 70%);
+          mask-image: radial-gradient(ellipse at top, black 30%, transparent 70%);
+}
+
+.v2 .v2-nav {
+  position: sticky; top: 0;
+  z-index: 100;
+  padding: 16px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(11, 14, 20, 0.75);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--v2-border);
+}
+.v2 .v2-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 500; font-size: 15px; letter-spacing: -0.01em;
+}
+.v2 .v2-logo svg { width: 22px; height: 22px; }
+.v2 .v2-nav .links {
+  display: flex; gap: 28px;
+  font-size: 13.5px;
+  color: var(--v2-text-dim);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.v2 .v2-nav .links a {
+  color: var(--v2-text-dim); text-decoration: none;
+  transition: color 0.15s;
+}
+.v2 .v2-nav .links a:hover { color: var(--v2-text); }
+.v2 .v2-nav .right {
+  display: flex; align-items: center; gap: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; color: var(--v2-text-muted);
+}
+.v2 .v2-lang {
+  border: 1px solid var(--v2-border);
+  border-radius: 4px; padding: 5px 10px;
+  color: var(--v2-text-dim);
+}
+
+.v2 .v2-hero {
+  padding: 80px 32px 100px;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.v2 .v2-breadcrumb {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--v2-text-muted);
+  margin-bottom: 56px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.v2.in .v2-breadcrumb { opacity: 1; transform: translateY(0); }
+.v2 .v2-breadcrumb .pill {
+  background: var(--v2-accent-glow);
+  color: var(--v2-accent-bright);
+  padding: 3px 10px; border-radius: 100px;
+  font-size: 11px;
+  border: 1px solid rgba(91,141,239,0.25);
+}
+.v2 .v2-hero h1 {
+  font-weight: 400;
+  font-size: clamp(48px, 7.5vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  max-width: 1100px;
+  margin-bottom: 48px;
+}
+.v2 .v2-hero h1 .line {
+  display: block;
+  overflow: hidden;
+}
+.v2 .v2-hero h1 .line span {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v2.in .v2-hero h1 .line span { transform: translateY(0); }
+.v2 .v2-hero h1 .line:nth-child(1) span { transition-delay: 0.15s; }
+.v2 .v2-hero h1 .line:nth-child(2) span { transition-delay: 0.3s; }
+.v2 .v2-hero h1 .line:nth-child(3) span { transition-delay: 0.45s; }
+.v2 .v2-hero h1 .accent { color: var(--v2-accent); }
+.v2 .v2-hero h1 .dim { color: var(--v2-text-dim); }
+.v2 .v2-hero-sub {
+  font-size: 19px;
+  color: var(--v2-text-dim);
+  max-width: 640px;
+  line-height: 1.55;
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.8s 0.7s, transform 0.8s 0.7s;
+}
+.v2.in .v2-hero-sub { opacity: 1; transform: translateY(0); }
+.v2 .v2-hero-cta {
+  display: flex; gap: 12px;
+  margin-bottom: 96px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s 0.9s, transform 0.7s 0.9s;
+}
+.v2.in .v2-hero-cta { opacity: 1; transform: translateY(0); }
+.v2 .v2-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--v2-border-bright);
+  background: transparent;
+  color: var(--v2-text);
+  text-decoration: none;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.v2 .v2-btn.primary {
+  background: var(--v2-accent);
+  border-color: var(--v2-accent);
+  color: white;
+}
+.v2 .v2-btn:hover { border-color: var(--v2-accent); transform: translateY(-1px); }
+.v2 .v2-btn .arrow { transition: transform 0.2s; }
+.v2 .v2-btn:hover .arrow { transform: translateX(2px); }
+
+/* STATS — count up */
+.v2 .v2-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--v2-border);
+  border-radius: 12px;
+  background: var(--v2-bg-elev);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1s 1.1s, transform 1s 1.1s;
+}
+.v2.in .v2-stats { opacity: 1; transform: translateY(0); }
+.v2 .v2-stat {
+  padding: 28px 28px;
+  border-right: 1px solid var(--v2-border);
+}
+.v2 .v2-stat:last-child { border-right: none; }
+.v2 .v2-stat .label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--v2-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.v2 .v2-stat .value {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.v2 .v2-stat .value .num { font-variant-numeric: tabular-nums; }
+.v2 .v2-stat .value .unit {
+  font-size: 18px;
+  color: var(--v2-text-dim);
+  margin-left: 4px;
+}
+
+.v2 .v2-sec {
+  padding: 120px 32px;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.v2 .v2-sec-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  margin-bottom: 64px;
+  align-items: end;
+}
+.v2 .v2-sec-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--v2-accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding-top: 6px;
+  border-top: 1px solid var(--v2-accent);
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.v2 .v2-sec-label.reveal { opacity: 1; transform: translateY(0); }
+.v2 .v2-sec-title {
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 800px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s 0.1s, transform 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v2 .v2-sec-title.reveal { opacity: 1; transform: translateY(0); }
+.v2 .v2-sec-title .dim { color: var(--v2-text-dim); }
+
+.v2 .v2-thesis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--v2-border);
+  border: 1px solid var(--v2-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.v2 .v2-thesis-card {
+  background: var(--v2-bg-elev);
+  padding: 32px 28px;
+  transition: background 0.2s, opacity 0.7s, transform 0.7s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.v2 .v2-thesis-card.reveal { opacity: 1; transform: translateY(0); }
+.v2 .v2-thesis-card:nth-child(1).reveal { transition-delay: 0s, 0.05s, 0.05s; }
+.v2 .v2-thesis-card:nth-child(2).reveal { transition-delay: 0s, 0.15s, 0.15s; }
+.v2 .v2-thesis-card:nth-child(3).reveal { transition-delay: 0s, 0.25s, 0.25s; }
+.v2 .v2-thesis-card:nth-child(4).reveal { transition-delay: 0s, 0.35s, 0.35s; }
+.v2 .v2-thesis-card:hover { background: var(--v2-bg-card); }
+.v2 .v2-thesis-card .num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--v2-accent);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.v2 .v2-thesis-card h3 {
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+}
+.v2 .v2-thesis-card p {
+  color: var(--v2-text-dim);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.v2 .v2-coverage-wrap {
+  border: 1px solid var(--v2-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--v2-bg-elev);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+.v2 .v2-coverage-wrap.reveal { opacity: 1; transform: translateY(0); }
+.v2 .v2-coverage-head {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--v2-border);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--v2-bg);
+}
+.v2 .v2-coverage-head .title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--v2-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.v2 .v2-coverage-head .title .live {
+  color: var(--v2-green);
+  margin-left: 12px;
+  animation: v2-blink 2s infinite;
+}
+@keyframes v2-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.3; } }
+.v2 .v2-coverage-head .meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--v2-text-muted);
+  letter-spacing: 0.05em;
+}
+.v2 .v2-coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--v2-border);
+}
+.v2 .v2-coverage-cell {
+  background: var(--v2-bg-elev);
+  padding: 36px 32px;
+  position: relative;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.v2 .v2-coverage-cell:hover { background: var(--v2-bg-card); }
+.v2 .v2-coverage-cell .cell-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 28px;
+}
+.v2 .v2-coverage-cell .cell-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--v2-accent);
+  letter-spacing: 0.15em;
+}
+.v2 .v2-coverage-cell .cell-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  background: rgba(76, 184, 154, 0.1);
+  color: var(--v2-green);
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.v2 .v2-coverage-cell h3 {
+  font-family: 'IBM Plex Serif', serif;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+.v2 .v2-coverage-cell .lede {
+  font-size: 14.5px;
+  color: var(--v2-text-dim);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+.v2 .v2-coverage-cell .areas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--v2-border);
+  padding-top: 20px;
+}
+.v2 .v2-coverage-cell .area-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  padding: 4px 0;
+}
+.v2 .v2-coverage-cell .area-row .a-name { color: var(--v2-text); }
+.v2 .v2-coverage-cell .area-row .a-count {
+  color: var(--v2-text-muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.v2 .v2-coverage-cell .bar {
+  width: 60px;
+  height: 4px;
+  background: var(--v2-border);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  display: inline-block;
+}
+.v2 .v2-coverage-cell .bar-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--v2-accent);
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.v2 .v2-coverage-cell.reveal .bar-fill { width: var(--w); }
+
+.v2 .v2-pf-table {
+  border: 1px solid var(--v2-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.v2 .v2-pf-row {
+  display: grid;
+  grid-template-columns: 56px 1.5fr 1fr 1fr 100px 80px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--v2-border);
+  align-items: center;
+  font-size: 14px;
+  transition: background 0.15s, opacity 0.5s, transform 0.5s;
+  opacity: 0;
+  transform: translateX(-12px);
+}
+.v2 .v2-pf-row.reveal { opacity: 1; transform: translateX(0); }
+.v2 .v2-pf-row:nth-child(1).reveal { transition-delay: 0s; }
+.v2 .v2-pf-row:nth-child(2).reveal { transition-delay: 0.06s; }
+.v2 .v2-pf-row:nth-child(3).reveal { transition-delay: 0.12s; }
+.v2 .v2-pf-row:nth-child(4).reveal { transition-delay: 0.18s; }
+.v2 .v2-pf-row:nth-child(5).reveal { transition-delay: 0.24s; }
+.v2 .v2-pf-row:nth-child(6).reveal { transition-delay: 0.30s; }
+.v2 .v2-pf-row:nth-child(7).reveal { transition-delay: 0.36s; }
+.v2 .v2-pf-row:nth-child(8).reveal { transition-delay: 0.42s; }
+.v2 .v2-pf-row:last-child { border-bottom: none; }
+.v2 .v2-pf-row:hover { background: var(--v2-bg-elev); }
+.v2 .v2-pf-row.head {
+  background: var(--v2-bg-elev);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--v2-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.v2 .v2-pf-row .id { font-family: 'IBM Plex Mono', monospace; color: var(--v2-text-muted); font-size: 12px; }
+.v2 .v2-pf-row .name { font-weight: 500; }
+.v2 .v2-pf-row .stage { color: var(--v2-text-dim); font-size: 13px; font-family: 'IBM Plex Mono', monospace; }
+.v2 .v2-pf-row .year { color: var(--v2-text-muted); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.v2 .v2-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.v2 .v2-status.active { background: rgba(76, 184, 154, 0.12); color: var(--v2-green); }
+.v2 .v2-status.exit { background: var(--v2-accent-glow); color: var(--v2-accent-bright); }
+.v2 .v2-status .pulse {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+  animation: v2-pulse 2s infinite;
+}
+@keyframes v2-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+.v2 .v2-footer {
+  padding: 40px 32px;
+  border-top: 1px solid var(--v2-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 40px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--v2-text-muted);
+  max-width: 1320px;
+  margin: 80px auto 0;
+  position: relative; z-index: 1;
+}
+.v2 .v2-footer .col-title { color: var(--v2-text); margin-bottom: 12px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+.v2 .v2-footer a { color: var(--v2-text-dim); text-decoration: none; display: block; margin-bottom: 6px; }
+.v2 .v2-footer a:hover { color: var(--v2-accent); }
+
+@media (max-width: 900px) {
+  .v2 .v2-nav .links { display: none; }
+  .v2 .v2-hero { padding: 50px 20px 60px; }
+  .v2 .v2-sec { padding: 70px 20px; }
+  .v2 .v2-stats { grid-template-columns: repeat(2, 1fr); }
+  .v2 .v2-stat:nth-child(2n) { border-right: none; }
+  .v2 .v2-stat:nth-child(1), .v2 .v2-stat:nth-child(2) { border-bottom: 1px solid var(--v2-border); }
+  .v2 .v2-thesis-grid, .v2 .v2-coverage-grid { grid-template-columns: 1fr; }
+  .v2 .v2-sec-header { grid-template-columns: 1fr; }
+  .v2 .v2-pf-row { grid-template-columns: 1fr 1fr; font-size: 13px; }
+  .v2 .v2-pf-row .id, .v2 .v2-pf-row .stage, .v2 .v2-pf-row .year { display: none; }
+  .v2 .v2-footer { grid-template-columns: 1fr 1fr; }
+}
+
+/* ============================================================
+   VERSION C — Architectural Bridge
+   Aesthetic: warm paper, italic serif, geometric structure
+   Animation philosophy: building a bridge — pillars first,
+   then cables drawn, then deck, then span-by-span thesis
+   ============================================================ */
+.v3 {
+  --v3-paper: #fafaf7;
+  --v3-paper-2: #f0eee7;
+  --v3-ink: #0d1b2a;
+  --v3-ink-2: #2c3a4a;
+  --v3-blue: #1849c6;
+  --v3-blue-deep: #0a2870;
+  --v3-blue-light: #e4ecff;
+  --v3-rule: #d8d4c8;
+  --v3-muted: #7a7e8a;
+  background: var(--v3-paper);
+  color: var(--v3-ink);
+  font-family: 'Geist', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.v3 .serif { font-family: 'Instrument Serif', Georgia, serif; }
+.v3 .mono { font-family: 'Geist Mono', monospace; }
+
+.v3 .v3-nav {
+  position: sticky; top: 0;
+  z-index: 100;
+  padding: 20px 40px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: rgba(250, 250, 247, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--v3-rule);
+}
+.v3 .v3-logo {
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.v3 .v3-logo .mark {
+  position: relative;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+}
+.v3 .v3-logo .mark::before, .v3 .v3-logo .mark::after {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  border: 1.5px solid var(--v3-ink);
+}
+.v3 .v3-logo .mark::before { left: 0; top: 0; }
+.v3 .v3-logo .mark::after { right: 0; bottom: 0; background: var(--v3-blue); border-color: var(--v3-blue); }
+.v3 .v3-logo .mark .bridge {
+  position: absolute;
+  width: 20px; height: 1.5px;
+  background: var(--v3-ink);
+  transform: rotate(-45deg);
+}
+.v3 .v3-nav .center-links { display: flex; gap: 40px; justify-self: center; font-size: 14px; }
+.v3 .v3-nav .center-links a { color: var(--v3-ink); text-decoration: none; padding: 4px 0; position: relative; }
+.v3 .v3-nav .center-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 0; height: 1.5px; background: var(--v3-blue);
+  transition: width 0.3s ease;
+}
+.v3 .v3-nav .center-links a:hover::after { width: 100%; }
+.v3 .v3-nav .right { justify-self: end; display: flex; gap: 16px; align-items: center; }
+.v3 .v3-lang-pill {
+  background: var(--v3-ink);
+  color: var(--v3-paper);
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-family: 'Geist Mono', monospace;
+}
+
+.v3 .v3-hero {
+  padding: 80px 40px 80px;
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+}
+.v3 .v3-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.v3.in .v3-hero-top { opacity: 1; transform: translateY(0); }
+.v3 .v3-hero-tag {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+}
+.v3 .v3-hero-tag .badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--v3-blue);
+}
+.v3 .v3-pulse-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--v3-blue);
+  box-shadow: 0 0 0 0 rgba(24, 73, 198, 0.4);
+  animation: v3-pulse-ring 2s infinite;
+}
+@keyframes v3-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(24, 73, 198, 0.5); }
+  100% { box-shadow: 0 0 0 14px rgba(24, 73, 198, 0); }
+}
+
+.v3 .v3-hero h1 {
+  font-size: clamp(60px, 11vw, 168px);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  margin-bottom: 0;
+}
+.v3 .v3-hero h1 .line {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+.v3 .v3-hero h1 .line.indent { padding-left: 18vw; }
+.v3 .v3-hero h1 .line > span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3.in .v3-hero h1 .line > span { transform: translateY(0); }
+.v3.in .v3-hero h1 .line:nth-child(1) > span { transition-delay: 0.25s; }
+.v3.in .v3-hero h1 .line:nth-child(2) > span { transition-delay: 0.4s; }
+.v3.in .v3-hero h1 .line:nth-child(3) > span { transition-delay: 0.55s; }
+
+.v3 .v3-bridge-word {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--v3-blue);
+  position: relative;
+  display: inline-block;
+}
+.v3 .v3-bridge-word::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--v3-blue), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.5s 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3.in .v3-bridge-word::after { transform: scaleX(1); }
+
+/* SVG Bridge — animated drawing */
+.v3 .v3-bridge-viz {
+  margin: 80px 0;
+  position: relative;
+  height: 240px;
+}
+.v3 .v3-bridge-viz svg { width: 100%; height: 100%; display: block; }
+.v3 .v3-bridge-viz .anim-pillar {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3 .v3-bridge-viz .anim-arc {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  transition: stroke-dashoffset 1.8s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3 .v3-bridge-viz .anim-deck {
+  stroke-dasharray: 930;
+  stroke-dashoffset: 930;
+  transition: stroke-dashoffset 1.3s 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3 .v3-bridge-viz .anim-cable {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3 .v3-bridge-viz .anim-tick {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.v3 .v3-bridge-viz .anim-endcap {
+  opacity: 0;
+  transform-origin: center;
+  transform: scale(0.5);
+  transition: opacity 0.5s 0.2s, transform 0.5s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3 .v3-bridge-viz .anim-label {
+  opacity: 0;
+  transition: opacity 0.7s 2.6s;
+}
+.v3.bridge-built .anim-pillar { stroke-dashoffset: 0; }
+.v3.bridge-built .anim-arc { stroke-dashoffset: 0; }
+.v3.bridge-built .anim-deck { stroke-dashoffset: 0; }
+.v3.bridge-built .anim-cable { stroke-dashoffset: 0; }
+.v3.bridge-built .anim-tick { opacity: 0.4; }
+.v3.bridge-built .anim-endcap { opacity: 1; transform: scale(1); }
+.v3.bridge-built .anim-label { opacity: 1; }
+/* Stagger cable delays */
+.v3 .v3-bridge-viz .anim-cable:nth-child(1) { transition-delay: 2.0s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(2) { transition-delay: 2.05s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(3) { transition-delay: 2.10s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(4) { transition-delay: 2.15s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(5) { transition-delay: 2.20s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(6) { transition-delay: 2.25s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(7) { transition-delay: 2.30s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(8) { transition-delay: 2.35s; }
+.v3 .v3-bridge-viz .anim-cable:nth-child(9) { transition-delay: 2.40s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(1) { transition-delay: 2.5s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(2) { transition-delay: 2.52s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(3) { transition-delay: 2.54s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(4) { transition-delay: 2.56s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(5) { transition-delay: 2.58s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(6) { transition-delay: 2.60s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(7) { transition-delay: 2.62s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(8) { transition-delay: 2.64s; }
+.v3 .v3-bridge-viz .anim-tick:nth-child(9) { transition-delay: 2.66s; }
+
+.v3 .v3-bridge-viz .left-label, .v3 .v3-bridge-viz .right-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 240px;
+  opacity: 0;
+  transition: opacity 0.9s 2.8s, transform 0.9s 2.8s;
+}
+.v3.bridge-built .v3-bridge-viz .left-label,
+.v3.bridge-built .v3-bridge-viz .right-label { opacity: 1; }
+.v3 .v3-bridge-viz .left-label { left: 0; transform: translateY(-50%) translateX(-12px); }
+.v3 .v3-bridge-viz .right-label { right: 0; text-align: right; transform: translateY(-50%) translateX(12px); }
+.v3.bridge-built .v3-bridge-viz .left-label { transform: translateY(-50%) translateX(0); }
+.v3.bridge-built .v3-bridge-viz .right-label { transform: translateY(-50%) translateX(0); }
+
+.v3 .v3-bridge-viz .col {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+  margin-bottom: 8px;
+}
+.v3 .v3-bridge-viz .what {
+  font-family: 'Instrument Serif', serif;
+  font-size: 28px;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--v3-ink);
+}
+.v3 .v3-bridge-viz .desc {
+  font-size: 13px;
+  color: var(--v3-ink-2);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.v3 .v3-hero-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 60px;
+  border-top: 1px solid var(--v3-rule);
+  padding-top: 32px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1s 3.2s, transform 1s 3.2s;
+}
+.v3.bridge-built .v3-hero-bottom { opacity: 1; transform: translateY(0); }
+.v3 .v3-hero-bottom .item .k {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+  margin-bottom: 8px;
+}
+.v3 .v3-hero-bottom .item .v {
+  font-size: 14px;
+  color: var(--v3-ink);
+  line-height: 1.5;
+}
+
+.v3 .v3-frame {
+  padding: 120px 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+}
+.v3 .v3-section-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--v3-blue);
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.v3 .v3-section-num.reveal { opacity: 1; transform: translateY(0); }
+.v3 .v3-section-num .digit {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--v3-blue);
+  letter-spacing: -0.02em;
+}
+.v3 .v3-section-title {
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 1100px;
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s 0.15s, transform 1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v3 .v3-section-title.reveal { opacity: 1; transform: translateY(0); }
+.v3 .v3-section-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--v3-blue);
+  font-weight: 400;
+}
+
+.v3 .v3-thesis-spans { display: flex; flex-direction: column; gap: 1px; background: var(--v3-rule); border-top: 1px solid var(--v3-rule); border-bottom: 1px solid var(--v3-rule); }
+.v3 .v3-span-row {
+  display: grid;
+  grid-template-columns: 80px 1.2fr 2fr 80px;
+  gap: 40px;
+  padding: 36px 0;
+  background: var(--v3-paper);
+  align-items: start;
+  transition: background 0.4s, opacity 0.8s, transform 0.8s;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+.v3 .v3-span-row.reveal { opacity: 1; transform: translateX(0); }
+.v3 .v3-span-row:nth-child(1).reveal { transition-delay: 0s; }
+.v3 .v3-span-row:nth-child(2).reveal { transition-delay: 0.12s; }
+.v3 .v3-span-row:nth-child(3).reveal { transition-delay: 0.24s; }
+.v3 .v3-span-row:nth-child(4).reveal { transition-delay: 0.36s; }
+.v3 .v3-span-row:hover { background: var(--v3-paper-2); }
+.v3 .v3-span-row .num {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  color: var(--v3-blue);
+  letter-spacing: 0.1em;
+}
+.v3 .v3-span-row .name {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+.v3 .v3-span-row .desc {
+  font-size: 16px;
+  color: var(--v3-ink-2);
+  line-height: 1.6;
+  max-width: 540px;
+}
+.v3 .v3-span-row .arrow {
+  justify-self: end;
+  font-family: 'Geist Mono', monospace;
+  font-size: 18px;
+  color: var(--v3-muted);
+  transition: transform 0.3s, color 0.3s;
+}
+.v3 .v3-span-row:hover .arrow { transform: translateX(6px); color: var(--v3-blue); }
+
+.v3 .v3-sectors-section { background: var(--v3-ink); color: var(--v3-paper); padding: 120px 40px; margin: 80px 0; }
+.v3 .v3-sectors-section .inner { max-width: 1440px; margin: 0 auto; }
+.v3 .v3-sectors-section .v3-section-num { color: rgba(255,255,255,0.5); }
+.v3 .v3-sectors-section .v3-section-num .digit { color: var(--v3-paper); }
+.v3 .v3-sectors-section .v3-section-title { color: var(--v3-paper); }
+.v3 .v3-sectors-section .v3-section-title em { color: #8db4ff; }
+.v3 .v3-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.v3 .v3-node {
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 4px;
+  padding: 36px 32px;
+  position: relative;
+  transition: all 0.4s, opacity 0.8s, transform 0.8s;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.v3 .v3-node.reveal { opacity: 1; transform: translateY(0); }
+.v3 .v3-node:nth-child(1).reveal { transition-delay: 0s; }
+.v3 .v3-node:nth-child(2).reveal { transition-delay: 0.1s; }
+.v3 .v3-node:nth-child(3).reveal { transition-delay: 0.2s; }
+.v3 .v3-node:nth-child(4).reveal { transition-delay: 0.3s; }
+.v3 .v3-node:hover {
+  border-color: #8db4ff;
+  background: rgba(141, 180, 255, 0.05);
+}
+.v3 .v3-node::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  border-top: 1px solid #8db4ff;
+  border-left: 1px solid #8db4ff;
+}
+.v3 .v3-node::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 8px; height: 8px;
+  border-bottom: 1px solid #8db4ff;
+  border-right: 1px solid #8db4ff;
+}
+.v3 .v3-node-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 32px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+.v3 .v3-node-header .id { color: #8db4ff; }
+.v3 .v3-node h3 {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.v3 .v3-node h3 em { font-style: italic; color: #8db4ff; }
+.v3 .v3-node p {
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.65;
+}
+.v3 .v3-node .tags {
+  margin-top: 24px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.v3 .v3-node .tag {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 100px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.04em;
+}
+
+.v3 .v3-portfolio-section { padding: 120px 0 80px; max-width: 1440px; margin: 0 auto; }
+.v3 .v3-portfolio-section .inner-head { padding: 0 40px; }
+.v3 .v3-ticker-wrap {
+  margin-top: 60px;
+  border-top: 1px solid var(--v3-rule);
+  border-bottom: 1px solid var(--v3-rule);
+  overflow: hidden;
+  padding: 28px 0;
+  background: linear-gradient(to bottom, transparent, var(--v3-paper-2) 50%, transparent);
+}
+.v3 .v3-ticker {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  animation: v3-scroll 35s linear infinite;
+  font-family: 'Instrument Serif', serif;
+  font-size: 36px;
+  font-style: italic;
+  font-weight: 400;
+}
+.v3 .v3-ticker .item { display: inline-flex; align-items: center; gap: 60px; }
+.v3 .v3-ticker .item::after {
+  content: '◆';
+  color: var(--v3-blue);
+  font-size: 14px;
+  font-style: normal;
+  vertical-align: middle;
+}
+@keyframes v3-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.v3 .v3-pf-cards {
+  margin-top: 60px;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.v3 .v3-pf-card {
+  border: 1px solid var(--v3-rule);
+  padding: 28px 24px 24px;
+  background: var(--v3-paper);
+  transition: all 0.4s, opacity 0.8s, transform 0.8s;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.v3 .v3-pf-card.reveal { opacity: 1; transform: translateY(0); }
+.v3 .v3-pf-card:hover { background: white; box-shadow: 0 12px 32px rgba(13, 27, 42, 0.06); transform: translateY(-4px); }
+.v3 .v3-pf-card .row {
+  display: flex; justify-content: space-between;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--v3-muted);
+  margin-bottom: 24px;
+}
+.v3 .v3-pf-card .row .sector { color: var(--v3-blue); }
+.v3 .v3-pf-card .co-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  letter-spacing: -0.015em;
+}
+.v3 .v3-pf-card .co-tag {
+  font-size: 13.5px;
+  color: var(--v3-ink-2);
+  line-height: 1.5;
+}
+.v3 .v3-pf-card .meta {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--v3-rule);
+  display: flex; justify-content: space-between;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--v3-muted);
+}
+
+.v3 .v3-btm {
+  background: var(--v3-ink);
+  color: var(--v3-paper);
+  padding: 80px 40px 32px;
+  margin-top: 120px;
+}
+.v3 .v3-btm .inner { max-width: 1440px; margin: 0 auto; }
+.v3 .v3-btm .big {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  max-width: 900px;
+  margin-bottom: 56px;
+}
+.v3 .v3-btm .big em { font-style: italic; color: #8db4ff; }
+.v3 .v3-btm .grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+}
+.v3 .v3-btm .grid a { color: rgba(255,255,255,0.85); text-decoration: none; display: block; margin: 4px 0; }
+
+@media (max-width: 900px) {
+  .v3 .v3-nav { grid-template-columns: 1fr auto; padding: 16px 20px; }
+  .v3 .v3-nav .center-links { display: none; }
+  .v3 .v3-hero { padding: 50px 20px 60px; }
+  .v3 .v3-frame { padding: 70px 20px; }
+  .v3 .v3-hero h1 .line.indent { padding-left: 0; }
+  .v3 .v3-hero-bottom { grid-template-columns: 1fr; gap: 24px; }
+  .v3 .v3-bridge-viz { display: none; }
+  .v3 .v3-span-row { grid-template-columns: 40px 1fr; gap: 16px; padding: 24px 0; }
+  .v3 .v3-span-row .desc { grid-column: 2; }
+  .v3 .v3-span-row .arrow { display: none; }
+  .v3 .v3-nodes { grid-template-columns: 1fr; }
+  .v3 .v3-sectors-section { padding: 70px 20px; }
+  .v3 .v3-pf-cards { grid-template-columns: 1fr; padding: 0 20px; }
+  .v3 .v3-btm .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="brand"><strong>Ivy Capital</strong> · Brand Direction Exploration</div>
+  <div class="tabs">
+    <button class="tab active" data-target="v1">A <span class="badge">Editorial Thesis</span></button>
+    <button class="tab" data-target="v2">B <span class="badge">Technical Precision</span></button>
+    <button class="tab" data-target="v3">C <span class="badge">Architectural Bridge</span></button>
+  </div>
+  <div class="info">3 Directions · Scroll each</div>
+</div>
+
+<div class="stage-wrap">
+
+  <!-- ============================================================
+       STAGE A — Editorial Thesis
+       ============================================================ -->
+  <div class="stage active v1" id="stage-v1">
+    <div class="v1-bg-tint"></div>
+
+    <nav class="v1-nav">
+      <div class="v1-logo"><span class="leaf"></span> Ivy Capital</div>
+      <div class="links">
+        <a href="#">Thesis</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Team</a>
+        <a href="#">Notes</a>
+      </div>
+      <div class="v1-lang">EN / 中文</div>
+    </nav>
+
+    <section class="v1-hero">
+      <div class="v1-hero-meta">
+        <span class="dot">●</span>
+        <span>Est. 2014 · Shanghai · Active across deep tech</span>
+      </div>
+      <h1 data-words>
+<span class="word">Patient</span> <span class="word">capital</span><br />
+<span class="word">for</span> <span class="word"><em>scientists</em></span> <span class="word">who</span> <span class="word">build,</span><br />
+<span class="word">and</span> <span class="word"><em>builders</em></span> <span class="word">who</span> <span class="word">think</span>
+<span class="small">— A thesis on what comes next.</span>
+      </h1>
+      <div class="v1-hero-foot">
+        <div>
+          <div class="label">— A note from the partners</div>
+        </div>
+        <p>
+          We invest in the <strong>frontier of computation, matter, and machines.</strong>
+          Our work is to find the people who turn first principles into companies that
+          endure — and to stand with them long enough for it to matter.
+        </p>
+      </div>
+    </section>
+
+    <section class="v1-chapter">
+      <div class="v1-chapter-num" data-reveal>01</div>
+      <div class="v1-chapter-label v1-reveal" data-reveal>— Chapter One · Our Thesis</div>
+      <h2 class="v1-reveal" data-reveal>The next decade belongs to firms that <em>understand the underlying physics</em>, not just the application layer.</h2>
+    </section>
+
+    <section class="v1-thesis">
+      <div class="v1-thesis-left" data-reveal>
+        <div class="pull">
+          Because we are focused,<br />we have become specialists.
+        </div>
+      </div>
+      <div class="v1-thesis-right">
+        <div data-reveal>
+          <h3><span class="num">i.</span> Conviction over coverage</h3>
+          <p>We do not chase categories. We commit to a small set of theses developed through years of conversation with operators, founders, and researchers — and we lead rounds in the companies that bring those theses to life.</p>
+        </div>
+        <div data-reveal>
+          <h3><span class="num">ii.</span> Technical literacy, not technical theatre</h3>
+          <p>Our partners have built systems, shipped products, and run companies. We read the papers. We talk to the engineers. We earn the right to ask hard questions before we write a check.</p>
+        </div>
+        <div data-reveal>
+          <h3><span class="num">iii.</span> Patient by design</h3>
+          <p>Deep technology takes time. Our fund structure, our LP base, and our temperament are all built to wait. We measure outcomes in a decade — sometimes two.</p>
+        </div>
+        <div data-reveal>
+          <h3><span class="num">iv.</span> The bridge, not the spotlight</h3>
+          <p>The most useful thing a venture firm can do is connect — scientists with builders, founders with customers, teams with their next great hire. We work in private.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="v1-sectors-section">
+      <div class="inner">
+        <div class="v1-chapter-num" data-reveal style="color: rgba(255,255,255,0.04); position: absolute; right: 0; top: -60px;">02</div>
+        <div class="v1-chapter-label v1-reveal" data-reveal>— Chapter Two · What we invest in</div>
+        <h2 class="v1-reveal" data-reveal>Four <em>fields</em> we have spent the last decade learning.</h2>
+        <div class="v1-sectors-grid">
+          <div class="v1-sector" data-reveal>
+            <div class="num">01 / Hard tech</div>
+            <div>
+              <div class="name">Silicon &<br /><em>Systems</em></div>
+              <div class="desc">Chips, robotics, novel materials. The engines of the next industrial cycle.</div>
+            </div>
+          </div>
+          <div class="v1-sector" data-reveal>
+            <div class="num">02 / Software</div>
+            <div>
+              <div class="name">Enterprise<br /><em>Infrastructure</em></div>
+              <div class="desc">The unglamorous layer where productivity actually gets built. Data, dev tools, the boring parts that matter.</div>
+            </div>
+          </div>
+          <div class="v1-sector" data-reveal>
+            <div class="num">03 / Intelligence</div>
+            <div>
+              <div class="name">Applied<br /><em>AI</em></div>
+              <div class="desc">Models, applications, and the vertical companies that turn intelligence into measurable outcomes.</div>
+            </div>
+          </div>
+          <div class="v1-sector" data-reveal>
+            <div class="num">04 / Frontiers</div>
+            <div>
+              <div class="name">Science<br /><em>at scale</em></div>
+              <div class="desc">AI for chemistry, biology, materials. Where the physical world becomes programmable.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v1-portfolio-section">
+      <div class="v1-chapter-num" data-reveal>03</div>
+      <div class="v1-chapter-label v1-reveal" data-reveal>— Chapter Three · Companies</div>
+      <h2 class="v1-reveal" data-reveal>The work, in <em>names</em>.</h2>
+      <div class="v1-portfolio-grid">
+        <div class="v1-pf-cell" data-reveal>Horizon Robotics</div>
+        <div class="v1-pf-cell" data-reveal>Deep Principle</div>
+        <div class="v1-pf-cell" data-reveal>Rokid</div>
+        <div class="v1-pf-cell" data-reveal>Agile Robots</div>
+        <div class="v1-pf-cell" data-reveal>Tezign</div>
+        <div class="v1-pf-cell" data-reveal>Kujiale</div>
+        <div class="v1-pf-cell" data-reveal>FraudMetrix</div>
+        <div class="v1-pf-cell" data-reveal>Sensors Data</div>
+        <div class="v1-pf-cell" data-reveal>Guan Data</div>
+        <div class="v1-pf-cell" data-reveal>Rino.ai</div>
+        <div class="v1-pf-cell" data-reveal>TARS</div>
+        <div class="v1-pf-cell" data-reveal>+ 60 others</div>
+      </div>
+    </section>
+
+    <footer class="v1-footer">
+      <div>© Ivy Capital · MMXXVI</div>
+      <div>Shanghai · Hong Kong · Singapore</div>
+      <div>hello@ivy.capital</div>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       STAGE B — Technical Precision
+       ============================================================ -->
+  <div class="stage v2" id="stage-v2">
+    <div class="v2-bg-grid"></div>
+
+    <nav class="v2-nav">
+      <div class="v2-logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20 L4 4 L20 4 L20 12 L12 12 L12 20 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <circle cx="20" cy="20" r="2.5" fill="#5b8def"/>
+        </svg>
+        Ivy Capital
+      </div>
+      <div class="links">
+        <a href="#">Index</a>
+        <a href="#">Thesis</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Team</a>
+        <a href="#">Writing</a>
+      </div>
+      <div class="right">
+        <span>↗ Pitch</span>
+        <span class="v2-lang">EN ⌄</span>
+      </div>
+    </nav>
+
+    <section class="v2-hero">
+      <div class="v2-breadcrumb">
+        <span class="pill">v.04 · 2026</span>
+        <span>FOUNDED 2014</span>
+        <span>—</span>
+        <span>FRONTIER TECH · CHINA + GLOBAL</span>
+      </div>
+      <h1>
+        <span class="line"><span>We back the engineers</span></span>
+        <span class="line"><span>rebuilding the <span class="accent">physical</span></span></span>
+        <span class="line"><span class="dim">and digital infrastructure.</span></span>
+      </h1>
+      <p class="v2-hero-sub">
+        Ivy Capital is a deep-tech venture firm investing at the earliest stages
+        in semiconductors, robotics, applied AI, and the systems that run them.
+        We lead. We stay. We do the technical work.
+      </p>
+      <div class="v2-hero-cta">
+        <a href="#" class="v2-btn primary">Read our thesis <span class="arrow">→</span></a>
+        <a href="#" class="v2-btn">For founders</a>
+      </div>
+
+      <div class="v2-stats">
+        <div class="v2-stat">
+          <div class="label">— AUM</div>
+          <div class="value">$<span class="num" data-target="2.1" data-decimals="1">0.0</span><span class="unit">B</span></div>
+        </div>
+        <div class="v2-stat">
+          <div class="label">— Portfolio</div>
+          <div class="value"><span class="num" data-target="72" data-decimals="0">0</span><span class="unit">cos.</span></div>
+        </div>
+        <div class="v2-stat">
+          <div class="label">— Avg. hold</div>
+          <div class="value"><span class="num" data-target="8.4" data-decimals="1">0.0</span><span class="unit">yrs</span></div>
+        </div>
+        <div class="v2-stat">
+          <div class="label">— Lead rate</div>
+          <div class="value"><span class="num" data-target="71" data-decimals="0">0</span><span class="unit">%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v2-sec">
+      <div class="v2-sec-header">
+        <div><span class="v2-sec-label" data-reveal>§ 01 / Thesis</span></div>
+        <h2 class="v2-sec-title" data-reveal>Four things we believe — <span class="dim">and try to act on.</span></h2>
+      </div>
+      <div class="v2-thesis-grid">
+        <div class="v2-thesis-card" data-reveal>
+          <div class="num">[01]</div>
+          <h3>Technical depth is a moat</h3>
+          <p>Generalist capital cannot underwrite the next wave. We read the papers, talk to the engineers, and earn the right to ask hard questions before we write a check. Our team has shipped silicon, models, and systems — not just decks.</p>
+        </div>
+        <div class="v2-thesis-card" data-reveal>
+          <div class="num">[02]</div>
+          <h3>We lead, then we stay</h3>
+          <p>We typically lead rounds from angel through Series A, write $1–10M, and join boards. Not for control — for company. Our goal is to be the call a founder makes at midnight in their hardest week.</p>
+        </div>
+        <div class="v2-thesis-card" data-reveal>
+          <div class="num">[03]</div>
+          <h3>Cycles favor the patient</h3>
+          <p>Frontier technology compounds across decades, not quarters. Our fund design, our LP base, and our temperament are all built to hold — long after the market has lost interest.</p>
+        </div>
+        <div class="v2-thesis-card" data-reveal>
+          <div class="num">[04]</div>
+          <h3>Bridge, don't broadcast</h3>
+          <p>The most useful thing a venture firm does is connect — scientists with operators, founders with customers, teams with their next great hire. We work in private. The companies are the headline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="v2-sec">
+      <div class="v2-sec-header">
+        <div><span class="v2-sec-label" data-reveal>§ 02 / Coverage</span></div>
+        <h2 class="v2-sec-title" data-reveal>Where we invest — <span class="dim">stated precisely.</span></h2>
+      </div>
+
+      <div class="v2-coverage-wrap" data-reveal>
+        <div class="v2-coverage-head">
+          <div class="title">Investment Coverage Map <span class="live">● Active</span></div>
+          <div class="meta">Stage: Seed → Series A&nbsp;&nbsp;·&nbsp;&nbsp;Check: $1M – $10M&nbsp;&nbsp;·&nbsp;&nbsp;Lead: Yes</div>
+        </div>
+        <div class="v2-coverage-grid">
+
+          <div class="v2-coverage-cell" data-reveal-bars>
+            <div class="cell-head">
+              <span class="cell-id">// 01 — HARDWARE</span>
+              <span class="cell-tag">22 cos.</span>
+            </div>
+            <h3>Silicon & Systems</h3>
+            <p class="lede">Chips, robotics, novel materials. The physical engines of the next industrial cycle — where atoms still matter.</p>
+            <div class="areas">
+              <div class="area-row"><span class="a-name">Semiconductors</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 90%;"></span></span>9</span></div>
+              <div class="area-row"><span class="a-name">Robotics & embodied AI</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 70%;"></span></span>7</span></div>
+              <div class="area-row"><span class="a-name">Novel materials</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 40%;"></span></span>4</span></div>
+              <div class="area-row"><span class="a-name">Optics & photonics</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 20%;"></span></span>2</span></div>
+            </div>
+          </div>
+
+          <div class="v2-coverage-cell" data-reveal-bars>
+            <div class="cell-head">
+              <span class="cell-id">// 02 — SOFTWARE</span>
+              <span class="cell-tag">18 cos.</span>
+            </div>
+            <h3>Enterprise Infrastructure</h3>
+            <p class="lede">The unglamorous middle layer where productivity gets built. Data, dev tools, the boring parts that move trillion-dollar industries.</p>
+            <div class="areas">
+              <div class="area-row"><span class="a-name">Data systems</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 75%;"></span></span>8</span></div>
+              <div class="area-row"><span class="a-name">Developer tools</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 50%;"></span></span>5</span></div>
+              <div class="area-row"><span class="a-name">Security & infra</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 30%;"></span></span>3</span></div>
+              <div class="area-row"><span class="a-name">SaaS for industry</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 20%;"></span></span>2</span></div>
+            </div>
+          </div>
+
+          <div class="v2-coverage-cell" data-reveal-bars>
+            <div class="cell-head">
+              <span class="cell-id">// 03 — INTELLIGENCE</span>
+              <span class="cell-tag">19 cos.</span>
+            </div>
+            <h3>Applied AI</h3>
+            <p class="lede">Foundation models, vertical applications, and the companies turning intelligence into measurable outcomes for real customers.</p>
+            <div class="areas">
+              <div class="area-row"><span class="a-name">Vertical AI applications</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 85%;"></span></span>9</span></div>
+              <div class="area-row"><span class="a-name">Foundation models</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 45%;"></span></span>4</span></div>
+              <div class="area-row"><span class="a-name">AI infrastructure</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 35%;"></span></span>3</span></div>
+              <div class="area-row"><span class="a-name">Multi-modal & agents</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 30%;"></span></span>3</span></div>
+            </div>
+          </div>
+
+          <div class="v2-coverage-cell" data-reveal-bars>
+            <div class="cell-head">
+              <span class="cell-id">// 04 — FRONTIERS</span>
+              <span class="cell-tag">13 cos.</span>
+            </div>
+            <h3>Science at Scale</h3>
+            <p class="lede">AI for chemistry, biology, and materials science. Where the physical world becomes programmable and discovery itself becomes a software problem.</p>
+            <div class="areas">
+              <div class="area-row"><span class="a-name">AI for chemistry</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 55%;"></span></span>5</span></div>
+              <div class="area-row"><span class="a-name">Biotech tooling</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 45%;"></span></span>4</span></div>
+              <div class="area-row"><span class="a-name">Energy & climate</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 30%;"></span></span>3</span></div>
+              <div class="area-row"><span class="a-name">Materials discovery</span><span class="a-count"><span class="bar"><span class="bar-fill" style="--w: 15%;"></span></span>1</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="v2-sec">
+      <div class="v2-sec-header">
+        <div><span class="v2-sec-label" data-reveal>§ 03 / Portfolio</span></div>
+        <h2 class="v2-sec-title" data-reveal>A few of the companies we've <span class="dim">helped to build.</span></h2>
+      </div>
+      <div class="v2-pf-table">
+        <div class="v2-pf-row head" data-reveal>
+          <div>ID</div><div>Company</div><div>Sector</div><div>First check</div><div>Stage</div><div>Status</div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">001</div>
+          <div class="name">Horizon Robotics</div>
+          <div class="stage">Silicon / Auto</div>
+          <div class="year">2015</div>
+          <div class="stage">Public</div>
+          <div><span class="v2-status exit"><span class="pulse"></span>IPO</span></div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">002</div>
+          <div class="name">Deep Principle</div>
+          <div class="stage">AI for Chemistry</div>
+          <div class="year">2023</div>
+          <div class="stage">Series A</div>
+          <div><span class="v2-status active"><span class="pulse"></span>Active</span></div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">003</div>
+          <div class="name">Agile Robots</div>
+          <div class="stage">Robotics</div>
+          <div class="year">2018</div>
+          <div class="stage">Series E</div>
+          <div><span class="v2-status active"><span class="pulse"></span>Active</span></div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">004</div>
+          <div class="name">Rokid</div>
+          <div class="stage">AR / Embodied AI</div>
+          <div class="year">2014</div>
+          <div class="stage">Late</div>
+          <div><span class="v2-status active"><span class="pulse"></span>Active</span></div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">005</div>
+          <div class="name">FraudMetrix</div>
+          <div class="stage">Enterprise Data</div>
+          <div class="year">2015</div>
+          <div class="stage">Acquired</div>
+          <div><span class="v2-status exit"><span class="pulse"></span>Exit</span></div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">006</div>
+          <div class="name">Tezign</div>
+          <div class="stage">Enterprise AI</div>
+          <div class="year">2016</div>
+          <div class="stage">Series D</div>
+          <div><span class="v2-status active"><span class="pulse"></span>Active</span></div>
+        </div>
+        <div class="v2-pf-row" data-reveal>
+          <div class="id">007</div>
+          <div class="name">TARS</div>
+          <div class="stage">Embodied AI</div>
+          <div class="year">2024</div>
+          <div class="stage">Seed</div>
+          <div><span class="v2-status active"><span class="pulse"></span>Active</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="v2-footer">
+      <div>
+        <div class="col-title">Ivy Capital</div>
+        <a href="#">Thesis</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Team</a>
+      </div>
+      <div>
+        <div class="col-title">Founders</div>
+        <a href="#">Pitch us</a>
+        <a href="#">Office hours</a>
+        <a href="#">Resources</a>
+      </div>
+      <div>
+        <div class="col-title">Writing</div>
+        <a href="#">Notes</a>
+        <a href="#">Annual letters</a>
+        <a href="#">Press</a>
+      </div>
+      <div>
+        <div class="col-title">© MMXXVI</div>
+        <a href="#">Shanghai</a>
+        <a href="#">Hong Kong</a>
+        <a href="#">hello@ivy.capital</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       STAGE C — Architectural Bridge
+       ============================================================ -->
+  <div class="stage v3" id="stage-v3">
+
+    <nav class="v3-nav">
+      <div class="v3-logo">
+        <span class="mark"><span class="bridge"></span></span>
+        Ivy Capital
+      </div>
+      <div class="center-links">
+        <a href="#">Thesis</a>
+        <a href="#">Sectors</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Team</a>
+        <a href="#">Notes</a>
+      </div>
+      <div class="right">
+        <span class="v3-lang-pill">EN · 中</span>
+      </div>
+    </nav>
+
+    <section class="v3-hero">
+      <div class="v3-hero-top">
+        <div class="v3-hero-tag">
+          Est. <span class="serif" style="font-style: italic; font-size: 14px;">MMXIV</span> · Shanghai
+        </div>
+        <div class="v3-hero-tag">
+          <span class="badge"><span class="v3-pulse-dot"></span>Fund VI · open</span>
+        </div>
+      </div>
+
+      <h1>
+        <span class="line"><span>A <span class="v3-bridge-word">bridge</span> between</span></span>
+        <span class="line indent"><span>deep science</span></span>
+        <span class="line"><span>and durable <span class="v3-bridge-word">companies</span>.</span></span>
+      </h1>
+
+      <div class="v3-bridge-viz">
+        <svg viewBox="0 0 1400 240" preserveAspectRatio="none">
+          <line class="anim-pillar" x1="240" y1="40" x2="240" y2="200" stroke="#0d1b2a" stroke-width="1"/>
+          <circle class="anim-endcap" cx="240" cy="120" r="6" fill="#0d1b2a"/>
+          <circle class="anim-endcap" cx="240" cy="120" r="14" fill="none" stroke="#0d1b2a" stroke-width="1" stroke-dasharray="2 3"/>
+
+          <line class="anim-pillar" x1="1160" y1="40" x2="1160" y2="200" stroke="#0d1b2a" stroke-width="1"/>
+          <rect class="anim-endcap" x="1154" y="114" width="12" height="12" fill="#1849c6"/>
+          <rect class="anim-endcap" x="1146" y="106" width="28" height="28" fill="none" stroke="#1849c6" stroke-width="1" stroke-dasharray="2 3"/>
+
+          <path class="anim-arc" d="M 240 120 Q 700 30 1160 120" stroke="#1849c6" stroke-width="1.5" fill="none"/>
+          <path class="anim-arc" d="M 240 120 Q 700 210 1160 120" stroke="#1849c6" stroke-width="0.8" fill="none" opacity="0.4"/>
+
+          <g stroke="#1849c6" stroke-width="0.5" opacity="0.5">
+            <line class="anim-cable" x1="340" y1="98" x2="340" y2="120"/>
+            <line class="anim-cable" x1="440" y1="82" x2="440" y2="120"/>
+            <line class="anim-cable" x1="540" y1="70" x2="540" y2="120"/>
+            <line class="anim-cable" x1="640" y1="62" x2="640" y2="120"/>
+            <line class="anim-cable" x1="700" y1="58" x2="700" y2="120"/>
+            <line class="anim-cable" x1="760" y1="62" x2="760" y2="120"/>
+            <line class="anim-cable" x1="860" y1="70" x2="860" y2="120"/>
+            <line class="anim-cable" x1="960" y1="82" x2="960" y2="120"/>
+            <line class="anim-cable" x1="1060" y1="98" x2="1060" y2="120"/>
+          </g>
+
+          <line class="anim-deck" x1="240" y1="120" x2="1160" y2="120" stroke="#0d1b2a" stroke-width="1.5"/>
+
+          <g stroke="#0d1b2a" stroke-width="0.5">
+            <line class="anim-tick" x1="300" y1="120" x2="300" y2="128"/>
+            <line class="anim-tick" x1="400" y1="120" x2="400" y2="128"/>
+            <line class="anim-tick" x1="500" y1="120" x2="500" y2="128"/>
+            <line class="anim-tick" x1="600" y1="120" x2="600" y2="128"/>
+            <line class="anim-tick" x1="700" y1="120" x2="700" y2="128"/>
+            <line class="anim-tick" x1="800" y1="120" x2="800" y2="128"/>
+            <line class="anim-tick" x1="900" y1="120" x2="900" y2="128"/>
+            <line class="anim-tick" x1="1000" y1="120" x2="1000" y2="128"/>
+            <line class="anim-tick" x1="1100" y1="120" x2="1100" y2="128"/>
+          </g>
+
+          <text class="anim-label" x="700" y="160" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="#7a7e8a" letter-spacing="2">— PATIENT CAPITAL —</text>
+        </svg>
+
+        <div class="left-label">
+          <div class="col">From / 此岸</div>
+          <div class="what">First-principles<br />research</div>
+          <div class="desc">Labs, papers, prototypes — the people who understand what is actually possible.</div>
+        </div>
+
+        <div class="right-label">
+          <div class="col">To / 彼岸</div>
+          <div class="what">Companies<br />that endure</div>
+          <div class="desc">Products shipped, customers won, organizations built to last decades.</div>
+        </div>
+      </div>
+
+      <div class="v3-hero-bottom">
+        <div class="item">
+          <div class="k">— What we do</div>
+          <div class="v">Lead the earliest institutional rounds in deep-tech companies — silicon, robotics, materials, applied AI.</div>
+        </div>
+        <div class="item">
+          <div class="k">— Where we operate</div>
+          <div class="v">Shanghai-headquartered. Global LP base. Active across Greater China, Southeast Asia, the US, and Europe.</div>
+        </div>
+        <div class="item">
+          <div class="k">— Who we work with</div>
+          <div class="v">Scientists turning into founders. Engineers turning into operators. Researchers building the next decade.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v3-frame">
+      <div class="v3-section-num" data-reveal><span class="digit">i.</span> Our thesis</div>
+      <h2 class="v3-section-title" data-reveal>
+        Four <em>spans</em> that hold<br />our work up.
+      </h2>
+
+      <div class="v3-thesis-spans">
+        <div class="v3-span-row" data-reveal>
+          <div class="num">01 —</div>
+          <div class="name">Depth before breadth</div>
+          <div class="desc">We invest in a small number of theses, developed slowly. Generalist capital cannot underwrite frontier technology — we read the papers, talk to the engineers, and earn the right to ask hard questions.</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="v3-span-row" data-reveal>
+          <div class="num">02 —</div>
+          <div class="name">Lead, then stay</div>
+          <div class="desc">We lead rounds from angel through Series A and join boards. Our goal is not control but companionship — to be the call a founder makes in their hardest week, year after year.</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="v3-span-row" data-reveal>
+          <div class="num">03 —</div>
+          <div class="name">Built for decades</div>
+          <div class="desc">Deep technology compounds over decades, not quarters. Our fund design, our LP base, and our temperament are all built to hold long after others have moved on.</div>
+          <div class="arrow">→</div>
+        </div>
+        <div class="v3-span-row" data-reveal>
+          <div class="num">04 —</div>
+          <div class="name">Quiet work, loud companies</div>
+          <div class="desc">The most useful thing we do is connect — scientists with operators, founders with customers, teams with their next great hire. The companies should be the headline, not us.</div>
+          <div class="arrow">→</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v3-sectors-section">
+      <div class="inner">
+        <div class="v3-section-num" data-reveal><span class="digit">ii.</span> Where we invest</div>
+        <h2 class="v3-section-title" data-reveal>Four <em>fields</em>. Roughly ten years <em>of conviction</em> each.</h2>
+
+        <div class="v3-nodes">
+          <div class="v3-node" data-reveal>
+            <div class="v3-node-header"><span class="id">// 01</span><span>HARDWARE</span></div>
+            <h3>Silicon & <em>Systems</em></h3>
+            <p>Chips, robotics, novel materials — the physical engines of the next industrial cycle. We invest where atoms still matter.</p>
+            <div class="tags">
+              <span class="tag">Semiconductors</span>
+              <span class="tag">Robotics</span>
+              <span class="tag">Materials</span>
+              <span class="tag">Optics</span>
+            </div>
+          </div>
+          <div class="v3-node" data-reveal>
+            <div class="v3-node-header"><span class="id">// 02</span><span>SOFTWARE</span></div>
+            <h3>Enterprise <em>infrastructure</em></h3>
+            <p>The unglamorous middle layer where productivity actually gets built. Data, dev tools, the boring parts that move trillion-dollar industries.</p>
+            <div class="tags">
+              <span class="tag">Data systems</span>
+              <span class="tag">Dev tools</span>
+              <span class="tag">Security</span>
+            </div>
+          </div>
+          <div class="v3-node" data-reveal>
+            <div class="v3-node-header"><span class="id">// 03</span><span>INTELLIGENCE</span></div>
+            <h3>Applied <em>AI</em></h3>
+            <p>Foundation models, vertical applications, and the companies turning intelligence into measurable outcomes for real customers.</p>
+            <div class="tags">
+              <span class="tag">Foundation models</span>
+              <span class="tag">Vertical AI</span>
+              <span class="tag">Embodied AI</span>
+            </div>
+          </div>
+          <div class="v3-node" data-reveal>
+            <div class="v3-node-header"><span class="id">// 04</span><span>FRONTIERS</span></div>
+            <h3>Science <em>at scale</em></h3>
+            <p>AI for chemistry, biology, and materials science. Where the physical world becomes programmable, and discovery itself becomes a software problem.</p>
+            <div class="tags">
+              <span class="tag">AI for chem</span>
+              <span class="tag">Bio tooling</span>
+              <span class="tag">Energy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v3-portfolio-section">
+      <div class="inner-head">
+        <div class="v3-section-num" data-reveal><span class="digit">iii.</span> Portfolio</div>
+        <h2 class="v3-section-title" data-reveal>A few of the <em>companies</em><br />we have helped build.</h2>
+      </div>
+
+      <div class="v3-ticker-wrap">
+        <div class="v3-ticker">
+          <span class="item">Horizon Robotics</span>
+          <span class="item">Deep Principle</span>
+          <span class="item">Agile Robots</span>
+          <span class="item">Rokid</span>
+          <span class="item">Tezign</span>
+          <span class="item">FraudMetrix</span>
+          <span class="item">Kujiale</span>
+          <span class="item">Sensors Data</span>
+          <span class="item">TARS</span>
+          <span class="item">Rino.ai</span>
+          <span class="item">Guan Data</span>
+          <span class="item">Horizon Robotics</span>
+          <span class="item">Deep Principle</span>
+          <span class="item">Agile Robots</span>
+          <span class="item">Rokid</span>
+          <span class="item">Tezign</span>
+          <span class="item">FraudMetrix</span>
+          <span class="item">Kujiale</span>
+          <span class="item">Sensors Data</span>
+          <span class="item">TARS</span>
+          <span class="item">Rino.ai</span>
+          <span class="item">Guan Data</span>
+        </div>
+      </div>
+
+      <div class="v3-pf-cards">
+        <div class="v3-pf-card" data-reveal>
+          <div class="row"><span class="sector">Silicon</span><span>2015 →</span></div>
+          <div class="co-name">Horizon Robotics</div>
+          <div class="co-tag">Edge AI processors for autonomous systems. Public on HKEX.</div>
+          <div class="meta"><span>Lead investor</span><span>Public</span></div>
+        </div>
+        <div class="v3-pf-card" data-reveal>
+          <div class="row"><span class="sector">AI for Science</span><span>2023 →</span></div>
+          <div class="co-name">Deep Principle</div>
+          <div class="co-tag">AI + quantum chemistry for materials discovery. Series A.</div>
+          <div class="meta"><span>Lead investor</span><span>Active</span></div>
+        </div>
+        <div class="v3-pf-card" data-reveal>
+          <div class="row"><span class="sector">Robotics</span><span>2018 →</span></div>
+          <div class="co-name">Agile Robots</div>
+          <div class="co-tag">Industrial robotics with embodied intelligence. Late stage.</div>
+          <div class="meta"><span>Early backer</span><span>Active</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="v3-btm">
+      <div class="inner">
+        <div class="big">
+          The best work is done <em>in private</em>,<br />for a long time, <em>without applause</em>.
+        </div>
+        <div class="grid">
+          <div>
+            <a href="#">Thesis</a>
+            <a href="#">Sectors</a>
+            <a href="#">Portfolio</a>
+          </div>
+          <div>
+            <a href="#">Team</a>
+            <a href="#">Notes</a>
+            <a href="#">Annual letters</a>
+          </div>
+          <div>
+            <a href="#">Pitch us</a>
+            <a href="#">Office hours</a>
+            <a href="#">For LPs</a>
+          </div>
+          <div>
+            Shanghai · Hong Kong · Singapore<br />
+            hello@ivy.capital<br />
+            © Ivy Capital · MMXXVI
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</div><!-- /stage-wrap -->
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('.shell .tab');
+  const stages = document.querySelectorAll('.stage');
+  const observers = new WeakMap();
+
+  function observeStage(stage) {
+    if (observers.has(stage)) {
+      observers.get(stage).disconnect();
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {
+      root: stage,
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.05
+    });
+    stage.querySelectorAll('[data-reveal], [data-reveal-bars]').forEach(el => {
+      // Reset any prior reveal
+      el.classList.remove('reveal');
+      io.observe(el);
+    });
+    observers.set(stage, io);
+  }
+
+  function animateCounters(scope) {
+    const els = scope.querySelectorAll('[data-target]');
+    els.forEach(el => {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = 1400;
+      const startTs = performance.now();
+      function step(ts) {
+        const t = Math.min(1, (ts - startTs) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = target * eased;
+        el.textContent = val.toFixed(decimals);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(decimals);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  function activate(targetId) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.target === targetId));
+    stages.forEach(s => {
+      const isTarget = s.id === 'stage-' + targetId;
+      s.classList.toggle('active', isTarget);
+      if (isTarget) {
+        s.scrollTop = 0;
+        // Reset entrance state
+        s.classList.remove('in', 'bridge-built');
+        // Reset stat counters
+        s.querySelectorAll('[data-target]').forEach(el => {
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          el.textContent = (0).toFixed(decimals);
+        });
+        // Trigger entrance
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            s.classList.add('in');
+            if (targetId === 'v3') {
+              setTimeout(() => s.classList.add('bridge-built'), 80);
+            }
+            if (targetId === 'v2') {
+              setTimeout(() => animateCounters(s), 1100);
+            }
+          });
+        });
+        // Observe scroll reveals
+        setTimeout(() => observeStage(s), 60);
+      }
+    });
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => activate(t.dataset.target)));
+
+  // Keyboard shortcut: 1, 2, 3
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '1') activate('v1');
+    if (e.key === '2') activate('v2');
+    if (e.key === '3') activate('v3');
+  });
+
+  // Init
+  function init() { activate('v1'); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body>
+</html>
